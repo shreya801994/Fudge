@@ -33,7 +33,7 @@ const syncUserCreation = inngest.createFunction(
 
 // Inngest function to update user data to a database
 const syncUserUpdation= inngest.createFunction(
-    {id: 'sync-user-from-clerk'},
+    {id: 'update-user-from-clerk'},
     {event: 'clerk/user.updated'},
     async({event})=>{
         const{id, first_name, last_name, email_addresses, image_url}= event.data
@@ -48,7 +48,7 @@ const syncUserUpdation= inngest.createFunction(
 )
 // Inngest function to delete user data to a database
 const syncUserDeletion= inngest.createFunction(
-    {id: 'sync-user-from-clerk'},
+    {id: 'delete-user-from-clerk'},
     {event: 'clerk/user.deleted'},
     async({event})=>{
         const{id}= event.data
@@ -60,5 +60,6 @@ const syncUserDeletion= inngest.createFunction(
 // Create an empty array where we'll export future Inngest functions
 export const functions = [
     syncUserCreation,
-    syncUserUpdation
+    syncUserUpdation,
+    syncUserDeletion
 ];
